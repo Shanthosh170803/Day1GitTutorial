@@ -1,0 +1,60 @@
+Git is a global information tracker which is mainly used for version control and continuous integration.
+The structure of the git is:
+ -> 1.Central repository which is called as a GitHub where the continuous integration can be done.
+ -> 2.Local repository which will be on the local system for unique development which is called as Git.
+ -> 3.Folder structure which will in the local system where actually we develop the code.
+ -> 4.The difference between folder structure and git.
+    -> Git= it is a another folder by the name .git . Normally we should not interact with .git folder directly, we can interact with the git commands.
+IMPORTANT NOTES: Whenever we execute any of the git command our folder should have .git folder.
+IMPORTANT NOTES: Nested .git folder is not recommended, it may cause error.
+ -> 5.Whenever the code is developed the code will be in the local folder. This local folder should be under the .git folder.
+ -> 6.Once the code is developed inside the folder structure the code should be transferred to the local repository by using the git commands .
+      From local repository we can integrate our code to the central repository.
+ -> 7.Taking the code from folders to local repository is called commit. From local repository to central repository is called push.
+ -> 8.Master/Main branch which is specifically kept for production level code.
+ -> 9.Dev Branch = The branch were the code will be used for development.
+ -> 10.From Dev branch every team member will create a feature branch at what feature they are developing should be named under the branch.
+ -> 11.The developed code will go to the feature branch, integrated code will go to the Dev branch using merge( merge also know as pull request(pr)).
+IMPORTANT NOTES: Once the code is merged we should delete the respective feature branch, otherwise we get merge conflict. Also delete the feature cloned folder in the local system.
+ -> 12.From folder to local repository we follow the following commands:
+      ->git add filename=staging commands, the files that is changed it will be marked for the comment.
+      ->git commit -m "msg" =stage file will be copied to the local repository.
+      ->git clone =to create a local repository / git init and git remove
+IMPORTANT NOTES: Once we clone, before we edit the code we must make sure we are in the respective branch. By default once we clone the control will be in the main branch. using git clone or git switch we should change our branches. While pushing we should push it in the respective branches only. When push is there
+
+     Folder---->Local = commit
+     Local----->central=push
+
+Error 403: Forbidden error (Credentials error)
+STEPS:
+1.Open Github.(personal account)
+2.click on new to create a new repository(repo is called as project).
+3.Give proper name and description.
+4.Add readme.md compulsory because blank repository cannot be cloned.
+5.Create a project.
+6.Add team members (setting->collaborators->add people) and give the public git repository name. Once the member accepts the request they will be able to see the project on the repository section.
+7.Go to repo and add branches and then copy https clone url.
+8.Go to your respective folder and right click and select GitBash(in thisPC or respective disk)
+9.Once GitBash cli is open, type git clone <url>.
+10.set the global settings only one (git config --global user.name <githubusername>)(git config --global email <githubemail>)
+11.get into folder where we need to clone, then give the command git clone <url> to clone the repository.
+12.Type the command ls and get into the repository folder using cd command.
+13.check the branch where you are by the command git branch.
+14.getting to respective feature branch before editing the file(using command git switch branch_name),if this is not done and the code is edited (i.e) this means we have edited the code in the wrong branch git stash can be used to revert to clean working directory.
+15.Edit or develop your code.
+16.do the staging =use git add. for more than one file
+17.commit the code to the local repository using the command called git commit -m "message".
+18.push the code to the central repository using the command called git push origin branch_name. (if forbidden 403 error comes delete the previous credentials going to the control panel in windows credentials).
+19.To give the new credentials push the code through command window(cmd) rather than gitbash. select web credentials.
+20.if the code is still not pushed due to conflict, means if there is a change in the central repository before we push so we can use git pull origin branch_name and then give git push origin branch_name.
+21.To merge the feature branch to the dev branch inside the GitHub , create a pull request select to which branch to merge, also select delete the feature branch option after merge.
+22.NOTE: we can create a preview by giving a review your ID. Now if the reviewer approves your code you can conform the merge.
+23.Referesh the page for updated.
+
+-----------------------------------------------------------
+
+Q:Once we push our code it will be integrate?
+Ans: False, if multiple team members are developing the code then it can be integrated by merging the branches, That means when we create a project we should also 
+     create branches for the project.
+H.W: Design a branching strategy for your project. Difference between pull,rebase.
+Q: if the branch is not switch and we are edited, how do we rework?
